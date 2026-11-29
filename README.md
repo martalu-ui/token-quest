@@ -6,14 +6,17 @@ A small browser game for learning how to name **primitive**, **semantic** and **
 
 Open `index.html` in any browser. No build step, no dependencies (fonts load from Google Fonts).
 
-- **Learn the theory**: eight short pages: the two base layers, component tokens, a vocabulary glossary (element, prominence, status, state, depth, motion), the semantic formula, how real systems name things, and common mistakes.
-- **Play**: 14 rounds drawn from 54 challenges, 3 lives, combos and a final boss.
+- **Learn the theory**: ten short pages: the two base layers, component tokens, a vocabulary glossary (element, prominence, status, state, depth, motion), one word per idea (synonyms from Marta Conde's glossary), the semantic formula, how real systems name things, Samantha Gordashko's front-loaded naming, and common mistakes.
+- **Play**: 15 rounds drawn from 85 challenges, 3 lives, combos and a final boss.
   - *Classify*: is this token primitive or semantic?
   - *Pick the tier*: primitive, semantic or component?
+  - *Glossary sort*: is this word a state, a status, a prominence or an element?
+  - *Glossary*: synonyms, density, easing, inset vs outset.
+  - *Naming ideas*: truncation, namespace prefixes, token type and token bloat.
   - *Build*: assemble a token name from pieces (some are decoys).
   - *Spot the error*: find the badly named token.
   - *Match the alias*: which token does a semantic or component token point to?
-  - *Real world*: read real token names from GitLab, Adobe Spectrum, GitHub Primer and Nordhealth.
+  - *Real world*: read real token names from GitLab, Adobe Spectrum, GitHub Primer, Nordhealth and Samantha Gordashko's examples.
 - Keys `1`–`4` answer, `Enter` continues.
 
 ## The convention

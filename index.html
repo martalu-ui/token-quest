@@ -176,6 +176,15 @@ p{margin:8px 0}
 .mot::after{content:"";position:absolute;left:0;top:1px;width:10px;height:10px;background:var(--ink);animation:slide calc(var(--d)*4) ease-in-out infinite alternate}
 @keyframes slide{to{left:calc(100% - 10px)}}
 .opt.big small{font-size:11.5px}
+.four .opt.big .t{font-size:clamp(16px,4vw,19px)}
+.syn{display:grid;gap:6px;margin:10px 0}
+.syn div{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:4px 10px;align-items:start;font-size:13px;border-bottom:2px dashed var(--rule);padding-bottom:6px}
+.syn .muted{word-break:normal}
+.trunc{display:grid;gap:6px;margin:10px 0}
+.trunc div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:12.5px;min-width:0}
+.trunc code{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+.trunc .muted{word-break:break-all}
+@media (max-width:480px){.trunc div{grid-template-columns:120px 1fr}}
 .three{grid-template-columns:1fr 1fr 1fr}
 .three .opt.big .t{font-size:clamp(15px,3.6vw,18px)}
 @media (max-width:480px){.three{grid-template-columns:1fr}}
@@ -303,6 +312,8 @@ body{padding-bottom:140px!important}
       <li>When the theme changes, the alias changes, not the name.</li>
       <li>Component tokens point to semantics, not straight to primitives.</li>
       <li>Pick one separator (<code>.</code> or <code>-</code>) and use it everywhere.</li>
+      <li>Pick one word per idea: <code>danger</code> or <code>error</code>, never both.</li>
+      <li>Alternative (Gordashko): front-load the tier, e.g. <code>brand-color.primary.default</code>, and leave prefixes like <code>md-sys-</code> to the engineering transform.</li>
     </ul>
     <hr class="hr">
     <div class="lbl">Where this comes from</div>
@@ -376,6 +387,34 @@ const POOL=[
   {t:"classify",name:"elevation.overlay",a:"s",why:"Depth by role: things that float above the page (menus, modals). It points to the primitive <code>shadow.lg</code>."},
   {t:"classify",name:"color.feedback.warning",a:"s",why:"A status role. Today it is <code>color.amber.500</code>, but the name would survive a switch to orange."},
   {t:"classify",name:"shadow.md",a:"p",why:"A size on the shadow scale. It doesn’t know whether it’s a card or a dropdown."},
+  {t:"classify",name:"color.text.inverse",a:"s",why:"A role: text that sits on a dark or strongly coloured surface. Today it points to <code>color.white</code>."},
+  {t:"sort",name:"hover",a:"st",why:"A <b>state</b>: what is happening to the element right now (the cursor is over it)."},
+  {t:"sort",name:"indeterminate",a:"st",why:"A <b>state</b>: a checkbox that is neither checked nor unchecked, e.g. a partial selection."},
+  {t:"sort",name:"filled",a:"st",why:"A <b>state</b>: an input that already holds data. Its synonym is <code>completed</code>."},
+  {t:"sort",name:"discovery",a:"su",why:"A <b>status</b>: it highlights something new or promoted. Synonym: <code>new</code>."},
+  {t:"sort",name:"info",a:"su",why:"A <b>status</b>: extra information with no urgency or concern."},
+  {t:"sort",name:"error",a:"su",why:"A <b>status</b>: something went wrong. Synonyms: <code>danger</code>, <code>negative</code>, <code>invalid</code>, <code>destructive</code>."},
+  {t:"sort",name:"muted",a:"pr",why:"<b>Prominence</b>, on the light end: like <code>weak</code>, <code>subtle</code> or <code>soft</code>. It says how loud, not what."},
+  {t:"sort",name:"basic",a:"pr",why:"<b>Prominence</b>: the standard level with no extra emphasis. Synonyms: <code>base</code>, <code>standard</code>, <code>core</code>."},
+  {t:"sort",name:"gutter",a:"el",why:"An <b>element</b> of layout: the gap between columns. Not to be confused with <code>padding</code> (inset) or <code>margin</code> (outset)."},
+  {t:"sort",name:"padding",a:"el",why:"An <b>element</b>: the space inside a box. Synonyms: <code>inset</code>, internal spacing."},
+  {t:"sort",name:"icon",a:"el",why:"An <b>element</b>: the part being styled. Synonyms: <code>glyph</code>, <code>symbol</code>."},
+  {t:"glossary",q:"Which word is a synonym of the <code>active</code> state?",opts:["pressed","hover","focus","selected"],a:0,why:"The glossary lists <code>press</code>/<code>pressed</code> for active: the element is being interacted with right now."},
+  {t:"glossary",q:"The <code>default</code> state also goes by…",opts:["rest","base","primary","regular"],a:0,why:"<code>rest</code>, <code>resting</code>, <code>initial</code>, <code>enabled</code>. <code>base</code> is prominence and <code>regular</code> is density."},
+  {t:"glossary",q:"Your system uses <code>danger</code>. A teammate adds <code>color.feedback.error</code>. What’s wrong?",opts:["Two synonyms for one idea","Error isn’t a status","It should name the hue","Nothing, both are fine"],a:0,why:"<code>error</code>, <code>danger</code> and <code>negative</code> are synonyms. Pick one and use it everywhere, or people won’t know which to reach for."},
+  {t:"glossary",name:"color.on-primary",q:"In Material’s <code>on-primary</code>, what does <code>on</code> describe?",opts:["Content placed on top of primary","A lighter primary","The primary hover state","An inverted theme"],a:0,why:"<code>on-*</code> names a relationship with the colour underneath. It can look inverted, but it isn’t a synonym of <code>inverse</code>."},
+  {t:"glossary",q:"Which density word is the tightest?",opts:["compact","regular","comfortable","spacious"],a:0,why:"The density scale runs tight → compact → regular → comfortable → spacious. <code>compact</code> is also called <code>dense</code>."},
+  {t:"glossary",q:"<code>ease-out</code> is also called…",opts:["decelerate / exit","accelerate / enter","standard","bounce"],a:0,why:"<code>ease-out</code> slows down at the end. The glossary lists <code>decelerate</code>, <code>deceleration</code> and <code>exit</code> as its synonyms; <code>ease-in</code> is <code>accelerate</code>."},
+  {t:"glossary",q:"Which one is outset space, outside the element?",opts:["margin","padding","gap","gutter"],a:0,why:"<code>margin</code> = outset, <code>padding</code> = inset, <code>gap</code> = between siblings, <code>gutter</code> = between columns."},
+  {t:"glossary",q:"Which one is NOT a prominence word?",opts:["hover","muted","weak","subtle"],a:0,why:"<code>hover</code> is a state. <code>muted</code>, <code>weak</code> and <code>subtle</code> all mean low prominence."},
+  {t:"real",sys:"Samantha Gordashko",name:"brand-color.primary.default",q:"In her Options → Decisions → Components model, which tier is this?",opts:["Options","Decisions","Components"],a:1,why:"Decision tokens start with the category of decision (<code>brand-color</code>, <code>theme-color</code>) and alias an option."},
+  {t:"real",sys:"Samantha Gordashko",name:"cta-button.brand-tier1.hover.bg-color",q:"Which tier is this?",opts:["Options","Decisions","Components"],a:2,why:"Component tokens start with the component, so you can tell where it applies even when the name is cut off."},
+  {t:"real",sys:"Samantha Gordashko",name:"colors.blue.500",q:"Which tier is this?",opts:["Options","Decisions","Components"],a:0,why:"Options are the primitives you choose from. They start with the property, which makes them easy to spot and to keep unpublished."},
+  {t:"idea",q:"Figma truncates long names. Which one still tells you the most?",opts:["md-sys-sem-c…","theme-color.bg…","md-sys-comp-…","sys-sem-colo…"],a:1,why:"Front matter like <code>md-sys-sem-</code> eats the visible space. Front-loading the tier (<code>theme-color</code>) keeps the useful part on screen."},
+  {t:"idea",q:"Where is the best place to add a namespace prefix like <code>md-sys-</code>?",opts:["At transform time, in the engineers’ pipeline","At the start of every design token name","At the end of every name","Only on component tokens"],a:0,why:"Tools like Style Dictionary change casing, flatten groups and add prefixes in a few lines. Designers don’t need to carry it in every name."},
+  {t:"idea",q:"Why can <code>color</code> move out of the front of a token name?",opts:["Tokens now carry a <code>type</code>","Engineers never read it","Figma forbids it","It must always go last"],a:0,why:"The W3C community group’s token anatomy is name, value, type and an optional description. Tools can group by type, so the name is free to say where it lives."},
+  {t:"idea",q:"Which one is NOT part of a token’s anatomy in the W3C draft format?",opts:["state","name","value","type"],a:0,why:"A token has a name, a value, a type and an optional description. A state like <code>hover</code> lives inside the name."},
+  {t:"idea",q:"What usually causes token bloat?",opts:["Unclear structure and naming","Too many CSS variables slowing the app","Using dots as separators","Having component tokens at all"],a:0,why:"Gordashko’s finding: the pain is mostly people not seeing how decisions flow through the system, which leads to duplicates. Map your tiers before adding more."},
   {t:"tier",name:"button.primary.bg.hover",a:"c",why:"It is scoped to one component. It points to the semantic <code>color.action.primary.bg.hover</code>, which points to <code>color.blue.600</code>."},
   {t:"tier",name:"color.action.primary.bg",a:"s",why:"A reusable role: any primary action (button, link-button, chip) can use it."},
   {t:"tier",name:"color.blue.600",a:"p",why:"Pure inventory: family + scale. No role, no component."},
@@ -387,6 +426,7 @@ const POOL=[
   {t:"build",layer:"semantic",q:"Depth for things that float above the page: menus, modals.",ans:["elevation","overlay"],extra:["shadow","lg","modal"],why:"<code>shadow.lg</code> is the value; <code>modal</code> is too specific. <code>elevation.overlay</code> works for any floating layer."},
   {t:"build",layer:"semantic",q:"Color for warning messages and banners.",ans:["color","feedback","warning"],extra:["amber","500","yellow"],why:"Status tokens name the meaning (<code>warning</code>), never the hue (<code>amber</code>, <code>yellow</code>)."},
   {t:"build",layer:"semantic",q:"Duration of tiny transitions: hovers, toggles.",ans:["motion","duration","micro"],extra:["100","ms","hover"],why:"The number lives in the primitive <code>duration.100</code>. The semantic names the kind of movement it is for."},
+  {t:"build",layer:"semantic",q:"Text placed on a dark or strongly coloured surface.",ans:["color","text","inverse"],extra:["white","light","on"],why:"<code>inverse</code> (or <code>inverted</code>) names the role. <code>white</code> is the value it points to today."},
   {t:"build",layer:"semantic",q:"Secondary text: dates, metadata, hints.",ans:["color","text","secondary"],extra:["gray","600","muted"],why:"A semantic carries no hue or number. <code>gray.600</code> is the value it points to."},
   {t:"build",layer:"semantic",q:"Background of the primary button on hover.",ans:["color","action","primary","bg","hover"],extra:["blue","button"],boss:1,why:"General to specific: category → concept → variant → property → state. The state goes last."},
   {t:"build",layer:"primitive",q:"The main blue of the palette, #4F8CFF.",ans:["color","blue","500"],extra:["primary","action"],why:"A primitive names family and scale. <code>primary</code> is a role and belongs to the semantic layer."},
@@ -400,6 +440,8 @@ const POOL=[
   {t:"spot",q:"Which one mixes layers and fits neither?",opts:["color.bg.canvas","color.button-blue","color.focus.ring","color.text.tertiary"],a:1,why:"It glues a component and a hue, and switches separator halfway. It is neither a pure value nor a reusable role."},
   {t:"spot",q:"Which token uses inconsistent separators?",opts:["color.text.primary","color.bg-surface","color.border.default","space.inset.card"],a:1,why:"Dots or hyphens are both fine (Spectrum and Primer use hyphens). Mixing them in one name is not."},
   {t:"spot",q:"Which motion token leaks its value?",opts:["motion.duration.micro","motion.duration.200ms","motion.duration.overlay","duration.400"],a:1,why:"<code>200ms</code> is the value. If the animation gets faster, the name lies. Use a role and alias it to <code>duration.200</code>."},
+  {t:"spot",q:"This system uses <code>danger</code>. Which token breaks its vocabulary?",opts:["color.feedback.danger","color.feedback.success","color.feedback.error","color.feedback.warning"],a:2,why:"<code>error</code> is a synonym of <code>danger</code>. Two words for one idea split the system in two."},
+  {t:"spot",q:"This system calls the press state <code>active</code>. Which token breaks the vocabulary?",opts:["button.primary.bg.hover","button.primary.bg.pressed","button.primary.bg.active","button.primary.bg.disabled"],a:1,why:"<code>pressed</code> and <code>active</code> are synonyms. Pick one."},
   {t:"spot",q:"Which component token is badly named?",opts:["button.primary.bg","card.padding","button.hover.primary.bg","input.border.focus"],a:2,why:"Component tokens follow the same order: the state goes last, <code>button.primary.bg.hover</code>."},
   {t:"spot",q:"Which spacing token is wrong?",opts:["space.4","space.inset.card","space.card.24px","space.6"],a:2,why:"A semantic never contains the value (<code>24px</code>). The value lives in the primitive <code>space.6</code>."},
   {t:"alias",name:"color.text.primary",a:"color.gray.900",opts:["color.gray.900","color.blue.500","color.gray.600","color.gray.400"],why:"Main text uses the darkest gray: the one with the most contrast."},
@@ -420,9 +462,11 @@ const POOL=[
   {t:"real",sys:"Nordhealth",name:"n-space-xl",q:"What is <code>n</code>?",opts:["A namespace prefix","The category","The scale","A state"],a:0,why:"Nord prefixes every token with <code>n-</code> to avoid clashes with other systems: {prefix}-{category}-{name}."},
   {t:"real",sys:"Nordhealth",name:"n-color-text-weak",q:"What kind of modifier is <code>weak</code>?",opts:["Prominence","Hue","State","Scale step"],a:0,why:"<code>weak</code>/<code>strong</code> set prominence: how loud the role is. Our version is <code>secondary</code>/<code>tertiary</code>."},
 ];
-const WORLD={classify:"Classify",tier:"Pick the tier",build:"Build",spot:"Spot the error",alias:"Match the alias",real:"Real world"};
-const RANKS=[[0,"Pixel"],[60,"Component"],[130,"System"],[200,"Legend"]];
-const N=14,MAXH=3;
+const WORLD={classify:"Classify",idea:"Naming ideas",sort:"Glossary sort",glossary:"Glossary",tier:"Pick the tier",build:"Build",spot:"Spot the error",alias:"Match the alias",real:"Real world"};
+const RANKS=[[0,"Pixel"],[65,"Component"],[140,"System"],[215,"Legend"]];
+const N=15,MAXH=3;
+const mixOpts=q=>shuffle(q.opts.map((o,k)=>[o,k])).map(([o,k],n)=>`<button class="opt" data-v="${k}"><span class="k">[${n+1}]</span><span class="t">${o}</span></button>`).join("");
+const SORT=[["st","STATE","what’s happening"],["su","STATUS","what it means"],["pr","PROMINENCE","how loud"],["el","ELEMENT","which part"]];
 let deck,i,score,streak,best,missed,hearts,results,answered,rankIdx,page=0;
 const $=id=>document.getElementById(id);
 const P=()=>$("paper");
@@ -545,6 +589,28 @@ const PAGES=[
     <div>${vis("motion.duration.overlay")}<b>motion.duration.overlay</b></div>
   </div>
   <p class="muted">Status (what it means) and state (what’s happening) are different slots: <code>color.feedback.danger</code> vs <code>…bg.hover</code>.</p>`},
+ {h:"One word per idea",b:()=>`
+  <p>Most naming trouble comes from <b>synonyms</b>. Marta Conde’s tokens glossary collects the words design systems use for the same idea. Pick one per row and stick to it.</p>
+  <div class="syn">
+    <div><code>default</code><span class="muted">rest, resting, initial, enabled · <i>state</i></span></div>
+    <div><code>active</code><span class="muted">press, pressed · <i>state</i></span></div>
+    <div><code>disabled</code><span class="muted">inactive · <i>state</i></span></div>
+    <div><code>focus</code><span class="muted">highlighted · <i>state</i></span></div>
+    <div><code>error</code><span class="muted">danger, negative, invalid, destructive · <i>status</i></span></div>
+    <div><code>discovery</code><span class="muted">new · <i>status</i></span></div>
+    <div><code>basic</code><span class="muted">base, standard, core · <i>prominence</i></span></div>
+    <div><code>light</code><span class="muted">weak, muted, subtle, soft, calm · <i>prominence</i></span></div>
+    <div><code>inverted</code><span class="muted">inverse, reversed · <i>colour</i></span></div>
+    <div><code>padding</code><span class="muted">inset, internal spacing · <i>element</i></span></div>
+    <div><code>margin</code><span class="muted">outset, external spacing · <i>element</i></span></div>
+  </div>
+  <div class="lbl" style="margin-top:14px">Scales have words too</div>
+  <div class="syn">
+    <div><b>Density</b><span class="muted">compact → regular → comfortable → spacious</span></div>
+    <div><b>Duration</b><span class="muted">short → medium → long</span></div>
+    <div><b>Easing</b><span class="muted">ease-in (accelerate) · ease-out (decelerate) · standard · emphasized</span></div>
+  </div>
+  <p class="muted" style="margin-top:12px">Watch out: Material’s <code>on-primary</code> is not a synonym of <code>inverse</code>. It names the colour of content placed <i>on</i> primary.</p>`},
  {h:"The semantic formula",b:()=>`
   <p>It is built <b>from general to specific</b>. Every piece except the category is optional, but the order never changes.</p>
   <div class="anat">
@@ -562,9 +628,28 @@ const PAGES=[
     <div><span class="lbl"><b>GitLab Pajamas</b><span>constant → semantic → contextual</span></span><span class="ex"><code>color.red.500</code><code>status.brand.background.color</code><code>control.background.color.selected.hover</code></span></div>
     <div><span class="lbl"><b>Adobe Spectrum</b><span>global → semantic → component</span></span><span class="ex"><code>blue-900</code><code>accent-background-color-hover</code><code>tooltip-maximum-width</code></span></div>
     <div><span class="lbl"><b>GitHub Primer</b><span>base → functional → component</span></span><span class="ex"><code>base-size-4</code><code>fgColor-muted</code><code>button-primary-bgColor-hover</code></span></div>
+    <div><span class="lbl"><b>Samantha Gordashko</b><span>options → decisions → components</span></span><span class="ex"><code>colors.blue.500</code><code>brand-color.primary.default</code><code>cta-button.brand-tier1.hover.bg-color</code></span></div>
     <div><span class="lbl"><b>Nordhealth</b><span>prefix-category-name</span></span><span class="ex"><code>n-space-xl</code><code>n-color-text-weak</code><code>n-color-border-strong</code></span></div>
   </div>
   <p class="muted">Shared traits: broad to specific, state at the end, a namespace prefix when tokens ship to other teams. Pick one convention and stay consistent.</p>`},
+ {h:"Another school: front-load the tier",b:()=>`
+  <p>Samantha Gordashko asked the community what they call each tier and found <b>about 8 different names per tier</b>. Her proposal: write names for the people who search for them.</p>
+  <div class="lbl" style="margin-top:12px">What you see in a narrow Figma panel</div>
+  <div class="trunc">
+    <div><code>md-sys-sem-color-brand-primary-default</code><span class="muted">✗ front matter only</span></div>
+    <div><code>md-sys-comp-color-icon-button-background-default</code><span class="muted">✗ same start, can’t tell apart</span></div>
+    <div><code>brand-color.primary.default</code><span class="muted">✓ decision · brand</span></div>
+    <div><code>cta-button.brand-tier1.hover.bg-color</code><span class="muted">✓ component · button</span></div>
+  </div>
+  <div class="ln"><span>Options</span><span class="fill"></span><span>start with the property</span></div>
+  <div class="ln"><span>Decisions</span><span class="fill"></span><span>start with the decision group</span></div>
+  <div class="ln"><span>Components</span><span class="fill"></span><span>start with the component</span></div>
+  <p style="margin-top:12px">Two technical reasons make this possible:</p>
+  <ul style="margin:6px 0;padding-left:20px">
+    <li>Tokens now have a <code>type</code> (name, value, type, description), so tools can group colors without <code>color</code> at the front.</li>
+    <li>Engineers rename tokens anyway when they transform them (e.g. with Style Dictionary): casing, flattening, prefixes.</li>
+  </ul>
+  <p class="muted">This game uses <code>category.concept…</code> for semantics; her approach is a valid alternative. Either way: map your tiers first, then name.</p>`},
  {h:"Common mistakes",b:()=>`
   <p>Almost every mistake mixes the two layers. Before naming, ask yourself: <b>does this describe a value or a use?</b></p>
   <div class="pairs">
@@ -610,7 +695,7 @@ function hudHTML(){
 function start(){
   const by=t=>shuffle(POOL.filter(q=>q.t===t));
   const boss=POOL.find(q=>q.boss);
-  deck=shuffle([...by("classify").slice(0,2),...by("tier").slice(0,2),...by("build").filter(q=>!q.boss).slice(0,3),...by("spot").slice(0,2),...by("alias").slice(0,2),...by("real").slice(0,2)]);deck.push(boss);
+  deck=shuffle([...by("classify").slice(0,2),...by("tier").slice(0,1),...by("sort").slice(0,2),...by("glossary").slice(0,1),...by("build").filter(q=>!q.boss).slice(0,2),...by("spot").slice(0,2),...by("alias").slice(0,2),...by("real").slice(0,1),...by("idea").slice(0,1)]);deck.push(boss);
   i=0;score=0;streak=0;best=0;missed=[];hearts=MAXH;results=[];rankIdx=0;render();
 }
 function render(){
@@ -628,9 +713,15 @@ function render(){
     <div class="opts three"><button class="opt big" data-v="p"><span class="t">PRIMITIVE</span><small>[1] a value</small></button>
     <button class="opt big" data-v="s"><span class="t">SEMANTIC</span><small>[2] a role</small></button>
     <button class="opt big" data-v="c"><span class="t">COMPONENT</span><small>[3] one component</small></button></div>`;
+  }else if(q.t==="sort"){
+    h+=`<div class="h">Which glossary category?</div><div class="tokrow"><span class="token">${q.name}</span></div>
+    <div class="opts two four">${SORT.map(([v,l,d],k)=>`<button class="opt big" data-v="${v}"><span class="t">${l}</span><small>[${k+1}] ${d}</small></button>`).join("")}</div>`;
+  }else if(q.t==="glossary"||q.t==="idea"){
+    h+=`<div class="h">${q.q}</div>${q.name?`<div class="tokrow"><span class="token">${q.name}</span></div>`:""}
+    <div class="opts">${mixOpts(q)}</div>`;
   }else if(q.t==="real"){
     h+=`<div class="h">${q.q}</div><div class="clue"><span class="muted">From <b>${q.sys}</b>. Real systems use other separators and tier names; the logic is the same.</span></div><div class="tokrow"><span class="token">${q.name}</span></div>
-    <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-v="${k}"><span class="k">[${k+1}]</span><span class="t">${o}</span></button>`).join("")}</div>`;
+    <div class="opts">${mixOpts(q)}</div>`;
   }else if(q.t==="spot"){
     h+=`<div class="h">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-v="${k}"><span class="k">[${k+1}]</span><span class="t"><span class="tk">${o}</span></span></button>`).join("")}</div>`;
   }else if(q.t==="alias"){
@@ -650,11 +741,11 @@ function render(){
 }
 function choose(q,b){
   if(answered)return;
-  const v=b.dataset.v,correct=(q.t==="spot"||q.t==="real")?String(q.a):q.a,ok=v===correct;
+  const v=b.dataset.v,correct=(q.t==="spot"||q.t==="real"||q.t==="glossary"||q.t==="idea")?String(q.a):q.a,ok=v===correct;
   P().querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.v===correct)o.classList.add("right")});
   if(!ok)b.classList.add("wrong");
   const TIER={p:"<b>primitive</b>",s:"<b>semantic</b>",c:"<b>component</b>"};
-  const right=(q.t==="classify"||q.t==="tier")?TIER[q.a]:q.t==="spot"?`<code>${q.opts[q.a]}</code>`:q.t==="real"?`<b>${q.opts[q.a]}</b>`:`<code>${q.a}</code>`;
+  const right=(q.t==="classify"||q.t==="tier")?TIER[q.a]:q.t==="spot"?`<code>${q.opts[q.a]}</code>`:(q.t==="real"||q.t==="glossary"||q.t==="idea")?`<b>${q.opts[q.a]}</b>`:q.t==="sort"?`<b>${SORT.find(x=>x[0]===q.a)[1].toLowerCase()}</b>`:`<code>${q.a}</code>`;
   resolve(ok,q,right,ok?b:P().querySelector(".opt.right"));
 }
 function setupBuild(q){
@@ -714,7 +805,7 @@ function end(won){
   <div class="ln"><span>Correct</span><span class="fill"></span><b>${hits}/${N}</b></div>
   <div class="ln"><span>Best streak</span><span class="fill"></span><b>${best}</b></div>
   <div class="ln"><span>Rank</span><span class="fill"></span><b>${RANKS[rankFor(score)][1].toUpperCase()}</b></div>
-  ${missed.length?`<hr class="hr"><div class="lbl" style="margin-bottom:6px">To review</div><div class="rev">${missed.map(m=>`<div>${m.q.sys?`${m.q.sys}: `:""}${m.q.name?`<code>${m.q.name}</code> → `:m.q.q+" → "}${m.right}</div>`).join("")}</div>`:""}
+  ${missed.length?`<hr class="hr"><div class="lbl" style="margin-bottom:6px">To review</div><div class="rev">${missed.map(m=>`<div>${m.q.sys?`${m.q.sys}: `:""}${m.q.name&&m.q.t!=="glossary"&&m.q.t!=="idea"?`<code>${m.q.name}</code> → `:m.q.q+" → "}${m.right}</div>`).join("")}</div>`:""}
   <hr class="hr">
   <svg class="barcode" viewBox="0 0 300 54" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${bars}</svg>
   <div class="c meta">${ticketNo}-${pad(hits)}-${score} · Thanks for naming well</div>
@@ -765,6 +856,9 @@ const LINES={
  spot:["One of these is lying to you…","Look for a hue in a semantic, or a role in a primitive."],
  alias:["Follow the arrow down one layer.","Which value would this role use?"],
  tier:["Value, role, or one specific component?","Does it start with a component name?"],
+ sort:["State is what’s happening. Status is what it means.","How loud, which part, what’s happening, or what it means?"],
+ glossary:["One word per idea. Synonyms split a system.","Straight from the glossary. You’ve got this."],
+ idea:["Think about the person searching for the token.","Names are for humans first. Pipelines can add the rest."],
  real:["Real systems, real names. Same logic underneath.","Different separators, same idea."],
  boss:["FINAL BOSS! Five pieces, in the right order.","This is it. category → concept → variant → property → state."],
  ok:["Nice!","Clean name. I’d print that.","That’s a keeper.","Ship it!","Textbook."],
