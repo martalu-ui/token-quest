@@ -1,4 +1,4 @@
-# Token Quest
+# Name That Token
 
 A small browser game for learning how to name **primitive**, **semantic** and **component** design tokens, styled like a thermal-printer receipt and hosted by Printy, a pixel-art printer mascot.
 

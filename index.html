@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Token Quest</title>
+<title>Name That Token</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <style>
@@ -136,6 +136,7 @@ p{margin:8px 0}
 .menu button:hover,.menu button:focus-visible{background:var(--hi);color:var(--on-hi);outline:none}
 .menu button:hover .fill,.menu button:focus-visible .fill{border-color:var(--on-hi)}
 .menu .fill{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-4px)}
+.menu button>span:last-child{white-space:nowrap}
 
 /* theory */
 .pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -515,7 +516,7 @@ function plus(el,txt){if(reduce)return;const r=el.getBoundingClientRect(),p=docu
 function banner(t){const b=document.createElement("div");b.className="banner";b.innerHTML=t;document.body.appendChild(b);setTimeout(()=>b.remove(),1550)}
 function show(html){P().innerHTML=`<div class="screen">${html}</div>`;P().querySelectorAll(".h").forEach(h=>h.innerHTML=`<span class="hl">${h.innerHTML}</span>`);sfx.print();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
 
-const header=sub=>`<div class="c"><div class="meta">Design tokens · ticket no. ${ticketNo}</div><div class="store">TOKEN QUEST</div><div class="meta">${stamp}${sub?` · ${sub}`:""}</div></div>`;
+const header=sub=>`<div class="c"><div class="meta">Design tokens · ticket no. ${ticketNo}</div><div class="store">NAME THAT TOKEN</div><div class="meta">${stamp}${sub?` · ${sub}`:""}</div></div>`;
 
 /* ---------- Portada ---------- */
 function title(){
