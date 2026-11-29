@@ -18,6 +18,7 @@ Open `index.html` in any browser. No build step, no dependencies (fonts load fro
   - *Match the alias*: which token does a semantic or component token point to?
   - *Real world*: read real token names from GitLab, Adobe Spectrum, GitHub Primer, Nordhealth and Samantha Gordashko's examples.
 - Keys `1`–`4` answer, `Enter` continues.
+- **Sources & credits**: every reference used for the game, from the main menu, the bottom bar or the final receipt.
 
 ## The convention
 

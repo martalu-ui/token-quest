@@ -169,6 +169,12 @@ p{margin:8px 0}
 .pairs div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13.5px;border-bottom:2px dashed var(--rule);padding-bottom:8px}
 .pairs s{text-decoration-thickness:2px}
 
+/* sources */
+.srcl{display:grid;gap:8px;font-size:13.5px}
+.srcl div{min-width:0;overflow-wrap:anywhere}
+.srcl a{font-weight:700}
+.srcl small{display:block;font-size:12px;color:var(--ink-2)}
+
 /* depth + motion visuals */
 .shd{width:40px;height:40px;background:var(--paper);border:2px solid var(--ink);flex:none;box-shadow:var(--s)}
 .shd.sm{width:22px;height:22px;border-width:1px}
@@ -279,6 +285,7 @@ body{padding-bottom:140px!important}
 <div class="ticket"><div class="paper" id="paper"></div></div>
 <div class="toolbar">
   <button id="grimBtn">Cheat sheet</button>
+  <button id="srcBtn">Sources</button>
   <button id="sndBtn" aria-pressed="false">Sound: off</button>
 </div>
 
@@ -506,6 +513,7 @@ function title(){
   <div class="menu">
     <button id="mTheory"><b>01</b><span>Learn the theory</span><span class="fill"></span><span>${PAGES.length} pages</span></button>
     <button id="mPlay"><b>02</b><span>Jump into the game</span><span class="fill"></span><span>${N} rounds</span></button>
+    <button id="mSrc"><b>03</b><span>Sources &amp; credits</span><span class="fill"></span><span>${SRC.reduce((n,g)=>n+g.items.length,0)} refs</span></button>
   </div>
   <hr class="hr">
   <div class="ln"><span>Lives</span><span class="fill"></span><span class="hearts">${HEART()}${HEART()}${HEART()}</span></div>
@@ -513,7 +521,7 @@ function title(){
   <div class="ln"><span>Final boss</span><span class="fill"></span><b>x2 pts</b></div>
   <div class="stars-line">************************************************</div>
   <p class="c meta">Keys 1–4 to answer · Enter to continue</p>`);
-  $("mTheory").onclick=()=>{page=0;theory()};$("mPlay").onclick=start;$("mTheory").focus();
+  $("mTheory").onclick=()=>{page=0;theory()};$("mPlay").onclick=start;$("mSrc").onclick=sources;$("mTheory").focus();
   setTimeout(()=>say(pick(LINES.hello),"happy",6000),400);
 }
 
@@ -809,10 +817,60 @@ function end(won){
   <hr class="hr">
   <svg class="barcode" viewBox="0 0 300 54" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${bars}</svg>
   <div class="c meta">${ticketNo}-${pad(hits)}-${score} · Thanks for naming well</div>
-  <div class="row" style="justify-content:center"><button class="btn" id="again">↻ Play again</button><button class="btn ghost" id="toTheory">Theory</button></div>`);
+  <div class="row" style="justify-content:center"><button class="btn" id="again">↻ Play again</button><button class="btn ghost" id="toTheory">Theory</button><button class="btn ghost" id="toSrc">Sources</button></div>`);
   if(won)setTimeout(()=>party(score,starsN),350);else setTimeout(()=>say(pick(LINES.lose),"sad",7000),500);
-  $("again").onclick=start;$("toTheory").onclick=()=>{page=0;theory()};$("again").focus({preventScroll:true});
+  $("again").onclick=start;$("toTheory").onclick=()=>{page=0;theory()};$("toSrc").onclick=sources;$("again").focus({preventScroll:true});
 }
+
+/* ---------- Fuentes ---------- */
+const SRC=[
+ {h:"Used to write the content",note:"Read directly. Token names in the game come from these pages.",items:[
+  ["Tokens glossary","Marta Conde","https://continuous-daughter-04a.notion.site/Tokens-glossary-1173d7f00812809c89a7f32797ba4e0e","Synonyms, state/status/prominence/element, density, easing, inverted vs on-*"],
+  ["A New Approach To Naming Design Tokens","Samantha Gordashko","https://samiamdesigns.substack.com/p/a-new-approach-to-naming-design-tokens","Options → decisions → components, front-loading, prefixes, token type, bloat"],
+  ["Design tokens","GitLab Pajamas","https://design.gitlab.com/product-foundations/design-tokens/","Constant → semantic → contextual"],
+  ["Design tokens","Adobe Spectrum","https://spectrum.adobe.com/page/design-tokens/","Global → semantic → component"],
+  ["Token names","GitHub Primer","https://primer.style/product/primitives/token-names/","Base → functional → component/pattern"],
+  ["Naming","Nordhealth","https://nordhealth.design/naming/","Namespace prefix, weak/strong, t-shirt sizes"],
+ ]},
+ {h:"Foundations of the convention",note:"The base convention of the game draws on these.",items:[
+  ["Naming Tokens in Design Systems","Nathan Curtis","https://medium.com/eightshapes-llc/naming-tokens-in-design-systems-9e86c7444676",""],
+  ["Design tokens overview","Material 3","https://m3.material.io/foundations/design-tokens/overview",""],
+  ["Design Tokens Community Group","W3C","https://www.designtokens.org/",""],
+ ]},
+ {h:"Recommended reading",note:"From the resource list curated by Vitaly Friedman. Not quoted in the game.",items:[
+  ["Naming Tokens in Design Systems (Figma kit)","Marta Conde","https://www.figma.com/community/file/1096728307713953219/naming-tokens-in-design-systems",""],
+  ["Design Tokens Naming Guide + Builder","Romina Kavcic","https://www.namedesigntokens.guide/",""],
+  ["Naming Playbook (FigJam)","Romina Kavcic","https://www.figma.com/community/file/1372570473193150221/design-tokens-naming-playbook",""],
+  ["Token naming template (FigJam)","Samantha Gordashko","https://www.figma.com/community/file/1373339950396430734/token-naming-template-v1",""],
+  ["Flexible Design Token Taxonomy at Intuit","Nate Baldwin","https://medium.com/@NateBaldwin/creating-a-flexible-design-token-taxonomy-for-intuits-design-system-81c8ff55c59b",""],
+  ["Practical Guide to Naming Design Tokens","Lukas Oppermann","https://uxdesign.cc/naming-design-tokens-9454818ed7cb",""],
+  ["Design Tokens Generator","Evgeny Khoroshilov","https://www.design-tokens.dev/",""],
+  ["How To Name and Organize Design Tokens","Vitaly Friedman","https://www.linkedin.com/posts/vitalyfriedman_147af3-ux-design-activity-7089169330373816320-djI5/",""],
+  ["Design Tokens Course","Brad Frost & Ian Frost","https://designtokenscourse.com/",""],
+ ]},
+ {h:"More design systems",note:"Good examples to compare.",items:[
+  ["Design tokens","Atlassian","https://atlassian.design/tokens/design-tokens",""],
+  ["Tokens","Duet","https://www.duetds.com/tokens/",""],
+  ["Design tokens","Engie Fluid","https://www.engie.design/fluid-design-system/design-tokens/",""],
+  ["Color tokens","Goldman Sachs","https://web.archive.org/web/20230608012928/https://design.gs.com/foundation/color-system/color-tokens",""],
+  ["Design tokens","NewsKit","https://newskit.co.uk/theme/foundation/design-tokens/",""],
+  ["Design tokens","Pinterest Gestalt","https://gestalt.pinterest.systems/foundations/design_tokens/overview",""],
+  ["Tokens","Twilio Paste","https://paste.twilio.design/tokens",""],
+  ["Tokens","Workday Canvas","https://canvas.workday.com/styles/tokens/overview/",""],
+ ]},
+];
+function sources(){
+  show(`${header("Sources")}<hr class="hr solid">
+  <div class="h">Sources &amp; credits</div>
+  <p>The palette, scales and token values are generic examples. The convention is a proposal built on these references.</p>
+  ${SRC.map(g=>`<hr class="hr"><div class="lbl">${g.h}</div><p class="muted" style="margin:2px 0 8px">${g.note}</p>
+   <div class="srcl">${g.items.map(([t,a,u,d])=>`<div><a href="${u}" target="_blank" rel="noopener">${t}</a><span class="muted"> · ${a}</span>${d?`<small>${d}</small>`:""}</div>`).join("")}</div>`).join("")}
+  <hr class="hr">
+  <div class="row" style="justify-content:center"><button class="btn" id="home">◀ Menu</button></div>`);
+  $("home").onclick=title;$("home").focus({preventScroll:true});
+  say("Credit where credit is due. Go read these!","happy");
+}
+$("srcBtn").onclick=()=>{if(!$("modal").hidden)closeGrim();sources()};
 
 /* ---------- Chuleta ---------- */
 function openGrim(){$("modal").hidden=false;$("gclose").focus();sfx.tick()}
