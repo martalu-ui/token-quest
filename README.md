@@ -6,7 +6,7 @@ A small browser game for learning how to name **primitive**, **semantic** and **
 
 Open `index.html` in any browser. No build step, no dependencies (fonts load from Google Fonts).
 
-- **Learn the theory**: ten short pages: the two base layers, component tokens, a vocabulary glossary (element, prominence, status, state, depth, motion), one word per idea (synonyms from Marta Conde's glossary), the semantic formula, how real systems name things, Samantha Gordashko's front-loaded naming, and common mistakes.
+- **Learn the theory**: ten short pages in four chapters (The basics, Going further, In the wild, Wrap-up), each with a key idea up top: the two base layers, component tokens, a vocabulary glossary (element, prominence, status, state, depth, motion), one word per idea (synonyms from Marta Conde's glossary), the semantic formula, how real systems name things, Samantha Gordashko's front-loaded naming, and common mistakes.
 - **Play**: 15 rounds drawn from 85 challenges, 3 lives, combos and a final boss.
   - *Classify*: is this token primitive or semantic?
   - *Pick the tier*: primitive, semantic or component?

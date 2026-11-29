@@ -169,6 +169,26 @@ p{margin:8px 0}
 .pairs div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13.5px;border-bottom:2px dashed var(--rule);padding-bottom:8px}
 .pairs s{text-decoration-thickness:2px}
 
+/* reading hierarchy */
+.eyebrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:4px}
+.key{border:2px solid var(--ink);padding:10px 14px;margin:4px 0 18px;font-size:15px;line-height:1.5;font-weight:500;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.key .lbl{display:block;font-size:11px;margin-bottom:2px}
+.key code{white-space:nowrap;word-break:normal}
+.body>p:first-child{margin-top:0}
+.body .lbl{display:block;margin-top:18px!important;margin-bottom:6px;font-weight:700;color:var(--ink)}
+.dots{flex-wrap:wrap;gap:10px}.dots span{display:flex;gap:4px}
+.chap{margin-top:14px}.chap .lbl{margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}
+.stats div{display:grid;gap:2px;align-content:start}
+.stats .lbl{font-size:10.5px}
+.stats b{font-size:16px;line-height:1.3}
+.stats small{font-size:11px;color:var(--ink-2)}
+.hud .meter{margin-top:10px}
+.layers{display:grid;gap:8px}
+.layers div{border:2px solid var(--ink);padding:8px 12px;display:grid;gap:4px;min-width:0}
+.layers small{font-size:12px;color:var(--ink-2);overflow-wrap:anywhere}
+.rules{margin:8px 0;padding-left:22px}.rules li{margin:5px 0}
+
 /* sources */
 .srcl{display:grid;gap:8px;font-size:13.5px}
 .srcl div{min-width:0;overflow-wrap:anywhere}
@@ -295,54 +315,35 @@ body{padding-bottom:140px!important}
   <div class="ticket" role="dialog" aria-modal="true" aria-labelledby="gtitle"><div class="paper">
     <div class="c"><div class="store" id="gtitle" style="font-size:28px">CHEAT SHEET</div><div class="meta">Naming convention · generic edition</div></div>
     <hr class="hr">
-    <div class="lbl">Primitive · what it is</div>
-    <p><code>category.family.scale</code><br><span class="muted">color.blue.500 · space.4 · radius.lg</span></p>
-    <div class="lbl">Semantic · what it is for</div>
-    <p><code>category.concept.variant.property.state</code><br><span class="muted">color.action.primary.bg.hover · elevation.overlay</span></p>
-    <div class="lbl">Component · where exactly it is used</div>
-    <p><code>component.variant.property.state</code><br><span class="muted">button.primary.bg.hover → color.action.primary.bg.hover</span></p>
+    <div class="lbl" style="margin-bottom:8px">1 · The three layers</div>
+    <div class="layers">
+      <div><span class="lbl">Primitive · what it is</span><code>category.family.scale</code><small>color.blue.500 · space.4 · radius.lg</small></div>
+      <div><span class="lbl">Semantic · what it is for</span><code>category.concept.variant.property.state</code><small>color.action.primary.bg.hover · elevation.overlay</small></div>
+      <div><span class="lbl">Component · one component</span><code>component.variant.property.state</code><small>button.primary.bg.hover → color.action.primary.bg.hover</small></div>
+    </div>
     <hr class="hr">
-    <div class="lbl">Vocabulary</div>
-    <ul>
-      <li><b>Element / property:</b> bg, text, border, icon, padding, radius</li>
-      <li><b>Prominence:</b> primary, secondary, tertiary · subtle, default, strong</li>
-      <li><b>Status:</b> success, warning, danger, info</li>
-      <li><b>State:</b> rest, hover, active, focus, selected, disabled</li>
-      <li><b>Depth &amp; motion:</b> elevation.raised, elevation.overlay · motion.duration.micro</li>
-    </ul>
+    <div class="lbl">2 · The rules</div>
+    <ol class="rules">
+      <li><b>Order:</b> general to specific; the state always goes last.</li>
+      <li><b>Primitives</b> never carry a role (<code>primary</code>, <code>text</code>).</li>
+      <li><b>Semantics</b> never carry a hue or a number (<code>blue</code>, <code>500</code>).</li>
+      <li><b>Components</b> point to semantics, not straight to primitives.</li>
+      <li><b>Themes</b> change the alias, never the name.</li>
+      <li><b>Consistency:</b> one separator (<code>.</code> or <code>-</code>) and one word per idea (<code>danger</code> or <code>error</code>, not both).</li>
+    </ol>
     <hr class="hr">
-    <ul>
-      <li>Go from general to specific.</li>
-      <li>The state (<code>hover</code>, <code>disabled</code>) always goes last.</li>
-      <li>A primitive never carries a role (<code>primary</code>, <code>text</code>).</li>
-      <li>A semantic never carries a hue or a number (<code>blue</code>, <code>500</code>).</li>
-      <li>When the theme changes, the alias changes, not the name.</li>
-      <li>Component tokens point to semantics, not straight to primitives.</li>
-      <li>Pick one separator (<code>.</code> or <code>-</code>) and use it everywhere.</li>
-      <li>Pick one word per idea: <code>danger</code> or <code>error</code>, never both.</li>
-      <li>Alternative (Gordashko): front-load the tier, e.g. <code>brand-color.primary.default</code>, and leave prefixes like <code>md-sys-</code> to the engineering transform.</li>
-    </ul>
+    <div class="lbl" style="margin-bottom:6px">3 · Vocabulary</div>
+    <div class="syn">
+      <div><b>Element</b><span class="muted">bg, text, border, icon, padding</span></div>
+      <div><b>Prominence</b><span class="muted">primary, secondary, tertiary · subtle, strong</span></div>
+      <div><b>Status</b><span class="muted">success, warning, danger, info</span></div>
+      <div><b>State</b><span class="muted">rest, hover, active, focus, selected, disabled</span></div>
+      <div><b>Depth</b><span class="muted">elevation.raised, elevation.overlay</span></div>
+      <div><b>Motion</b><span class="muted">motion.duration.micro, motion.duration.overlay</span></div>
+    </div>
     <hr class="hr">
-    <div class="lbl">Where this comes from</div>
-    <p><b>The values</b> are generic examples. They do not belong to any real brand or design system.</p>
-    <p><b>The convention</b> is a proposal, not an official standard. Others are just as valid; what matters is that the team picks one and sticks to it. It is based on common industry practice:</p>
-    <ul>
-      <li><a href="https://medium.com/eightshapes-llc/naming-tokens-in-design-systems-9e86c7444676">Naming Tokens in Design Systems</a>, by Nathan Curtis</li>
-      <li><a href="https://continuous-daughter-04a.notion.site/Tokens-glossary-1173d7f00812809c89a7f32797ba4e0e">Tokens glossary</a> and <a href="https://www.figma.com/community/file/1096728307713953219/naming-tokens-in-design-systems">Figma kit</a>, by Marta Conde</li>
-      <li><a href="https://www.namedesigntokens.guide/">Design Tokens Naming Guide</a> and <a href="https://www.figma.com/community/file/1372570473193150221/design-tokens-naming-playbook">Naming Playbook</a>, by Romina Kavcic</li>
-      <li><a href="https://samiamdesigns.substack.com/p/a-new-approach-to-naming-design-tokens">A New Approach To Naming Design Tokens</a>, by Samantha Gordashko</li>
-      <li><a href="https://medium.com/@NateBaldwin/creating-a-flexible-design-token-taxonomy-for-intuits-design-system-81c8ff55c59b">Flexible Design Token Taxonomy at Intuit</a>, by Nate Baldwin</li>
-      <li><a href="https://uxdesign.cc/naming-design-tokens-9454818ed7cb">Practical Guide to Naming Design Tokens</a>, by Lukas Oppermann</li>
-      <li><a href="https://www.design-tokens.dev/">Design Tokens Generator</a>, by Evgeny Khoroshilov</li>
-      <li><a href="https://designtokenscourse.com/">Design Tokens Course</a>, by Brad Frost and Ian Frost</li>
-      <li><a href="https://www.designtokens.org/">Design Tokens Community Group (W3C)</a></li>
-    </ul>
-    <div class="lbl">Real systems used in the game</div>
-    <ul>
-      <li><a href="https://design.gitlab.com/product-foundations/design-tokens/">GitLab Pajamas</a> · <a href="https://spectrum.adobe.com/page/design-tokens/">Adobe Spectrum</a> · <a href="https://primer.style/product/primitives/token-names/">GitHub Primer</a> · <a href="https://nordhealth.design/naming/">Nordhealth</a></li>
-      <li>More: <a href="https://atlassian.design/tokens/design-tokens">Atlassian</a> · <a href="https://www.duetds.com/tokens/">Duet</a> · <a href="https://www.engie.design/fluid-design-system/design-tokens/">Engie</a> · <a href="https://newskit.co.uk/theme/foundation/design-tokens/">NewsKit</a> · <a href="https://gestalt.pinterest.systems/foundations/design_tokens/overview">Pinterest</a> · <a href="https://paste.twilio.design/tokens">Twilio</a> · <a href="https://canvas.workday.com/styles/tokens/overview/">Workday</a></li>
-    </ul>
-    <div class="row" style="justify-content:center"><button class="btn" id="gclose">Close</button></div>
+    <p class="muted">The values are generic examples and the convention is a proposal, not a standard. Another valid school (Samantha Gordashko) front-loads the tier: <code>brand-color.primary.default</code>.</p>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="gsrc">All sources</button><button class="btn" id="gclose">Close</button></div>
   </div></div>
 </div>
 
@@ -511,7 +512,7 @@ function title(){
   <p class="c">Learn to name <b>primitive</b>, <b>semantic</b> and <b>component</b> tokens, then check your eye against real design systems.</p>
   <hr class="hr">
   <div class="menu">
-    <button id="mTheory"><b>01</b><span>Learn the theory</span><span class="fill"></span><span>${PAGES.length} pages</span></button>
+    <button id="mTheory"><b>01</b><span>Learn the theory</span><span class="fill"></span><span>${CHAPTERS.length} chapters</span></button>
     <button id="mPlay"><b>02</b><span>Jump into the game</span><span class="fill"></span><span>${N} rounds</span></button>
     <button id="mSrc"><b>03</b><span>Sources &amp; credits</span><span class="fill"></span><span>${SRC.reduce((n,g)=>n+g.items.length,0)} refs</span></button>
   </div>
@@ -521,14 +522,15 @@ function title(){
   <div class="ln"><span>Final boss</span><span class="fill"></span><b>x2 pts</b></div>
   <div class="stars-line">************************************************</div>
   <p class="c meta">Keys 1–4 to answer · Enter to continue</p>`);
-  $("mTheory").onclick=()=>{page=0;theory()};$("mPlay").onclick=start;$("mSrc").onclick=sources;$("mTheory").focus();
+  $("mTheory").onclick=contents;$("mPlay").onclick=start;$("mSrc").onclick=sources;$("mTheory").focus();
   setTimeout(()=>say(pick(LINES.hello),"happy",6000),400);
 }
 
 /* ---------- Teoría ---------- */
 const colorPrims=Object.keys(VAL).filter(k=>k.startsWith("color")),spacePrims=Object.keys(VAL).filter(k=>k.startsWith("space")),radPrims=Object.keys(VAL).filter(k=>k.startsWith("radius"));
+const CHAPTERS=["The basics","Going further","In the wild","Wrap-up"];
 const PAGES=[
- {h:"What is a token?",b:()=>`
+ {ch:0,h:"What is a token?",key:"A token is a named design decision. Values become primitives, primitives become semantics.",b:()=>`
   <p>A token is a <b>name that stores a design decision</b>. Instead of writing <code>#4F8CFF</code> in 40 places, you write a name. If the decision changes, you change the token and everything updates.</p>
   <p>We work with two layers. One points to the other:</p>
   <div class="flow">
@@ -539,9 +541,8 @@ const PAGES=[
     <div class="step"><span class="vis"><i class="swatch" style="background:#4F8CFF"></i></span><span class="t"><span class="lbl">Semantic · what it is for</span><br><b>color.action.primary.bg</b></span></div>
   </div>
   <p class="muted">All three are the same blue. What changes is how much the name says about its use.</p>`},
- {h:"Primitives: the inventory",b:()=>`
+ {ch:0,h:"Primitives: the inventory",key:"Primitives say <b>what a value is</b>: <code>category.family.scale</code>.",b:()=>`
   <p>Primitives are <b>every available value</b>, arranged in scales. Their name says <b>what it is</b>, never where it is used.</p>
-  <p><code>category.family.scale</code></p>
   <div class="lbl" style="margin-top:14px">Color</div>
   <div class="grid-sw">${colorPrims.map(k=>`<div><i class="swatch sm" style="background:${VAL[k]}"></i><span class="tk">${k}</span></div>`).join("")}</div>
   <p class="muted">The higher the number, the darker: <code>gray.50</code> is almost white, <code>gray.900</code> almost black.</p>
@@ -550,7 +551,7 @@ const PAGES=[
   <p class="muted"><code>space.4</code> = 4 × 4 = 16px. The number is the multiplier.</p>
   <div class="lbl" style="margin-top:14px">Radii</div>
   <div class="radii">${radPrims.map(k=>`<div><i class="rad full" style="--r:${VAL[k]==="999px"?"20px":VAL[k]}"></i><span>${k.split(".")[1]}</span><span class="val">${VAL[k]}</span></div>`).join("")}</div>`},
- {h:"Semantics: the use",b:()=>`
+ {ch:0,h:"Semantics: the use",key:"Semantics say <b>what a value is for</b>. The name stays; only the arrow moves.",b:()=>`
   <p>Semantic tokens give a primitive <b>a role</b>. Their name says <b>what it is for</b>. That way the interface speaks in roles, not colors.</p>
   <div class="mock"><span class="pin abs">1</span>
     <div class="card" style="position:relative">
@@ -568,7 +569,18 @@ const PAGES=[
     <div><span class="pin" style="margin:0">5</span><i class="rad full" style="--r:12px;width:22px;height:22px"></i><b>radius.card</b><span class="muted">→ radius.lg</span></div>
   </div>
   <p class="muted">In dark mode, <code>color.text.primary</code> would point to a light gray. The name stays; the arrow moves.</p>`},
- {h:"Component tokens: the third layer",b:()=>`
+ {ch:0,h:"The semantic formula",key:"Go from general to specific. The state always goes last.",b:()=>`
+  <p>It is built <b>from general to specific</b>. Every piece except the category is optional, but the order never changes.</p>
+  <div class="anat">
+    ${[["color","category"],["action","concept"],["primary","variant"],["bg","property"],["hover","state"]].map(([w,l],k)=>`${k?'<span class="d">.</span>':""}<span><b>${w}</b><small>${l}</small></span>`).join("")}
+  </div>
+  <div class="ln"><span>Category</span><span class="fill"></span><span>color, space, radius</span></div>
+  <div class="ln"><span>Concept</span><span class="fill"></span><span>text, bg, border, action</span></div>
+  <div class="ln"><span>Variant</span><span class="fill"></span><span>primary, secondary</span></div>
+  <div class="ln"><span>Property</span><span class="fill"></span><span>bg, text, border</span></div>
+  <div class="ln"><span>State</span><span class="fill"></span><span>hover, disabled · always last</span></div>
+  <p class="muted" style="margin-top:12px">Short tokens are fine too: <code>color.text.primary</code> has a category, concept and variant.</p>`},
+ {ch:1,h:"Component tokens: the third layer",key:"Component tokens belong to one component and point to a semantic.",b:()=>`
   <p>Some systems add a layer on top: tokens <b>scoped to one component</b>. They let a button change without touching every other primary action.</p>
   <p><code>component.variant.property.state</code></p>
   <div class="flow">${chain("button.primary.bg.hover").map((n,k,a)=>`${k?'<div class="arrow">↓ points to</div>':""}<div class="step">${vis(n,1)}<span class="t"><span class="lbl">${["Component","Semantic","Primitive"][k]}</span><br><b>${n}</b></span></div>`).join("")}</div>
@@ -578,7 +590,7 @@ const PAGES=[
     <div><b>card.shadow</b><span class="muted">→ elevation.raised → shadow.sm</span></div>
     <div><b>input.border.focus</b><span class="muted">→ color.border.focus → blue.500</span></div>
   </div>`},
- {h:"The vocabulary",b:()=>`
+ {ch:1,h:"The vocabulary",key:"Each slot answers one question: which part, how loud, what it means, what’s happening.",b:()=>`
   <p>A shared glossary keeps names predictable. These are the words most systems reuse, grouped by what they describe.</p>
   <div class="vocab">
     <div><span class="lbl">Element / property · what part</span><span class="ex"><code>bg</code><code>text</code><code>border</code><code>icon</code><code>padding</code></span></div>
@@ -597,7 +609,7 @@ const PAGES=[
     <div>${vis("motion.duration.overlay")}<b>motion.duration.overlay</b></div>
   </div>
   <p class="muted">Status (what it means) and state (what’s happening) are different slots: <code>color.feedback.danger</code> vs <code>…bg.hover</code>.</p>`},
- {h:"One word per idea",b:()=>`
+ {ch:1,h:"One word per idea",key:"Pick one word per idea. Synonyms split a system in two.",b:()=>`
   <p>Most naming trouble comes from <b>synonyms</b>. Marta Conde’s tokens glossary collects the words design systems use for the same idea. Pick one per row and stick to it.</p>
   <div class="syn">
     <div><code>default</code><span class="muted">rest, resting, initial, enabled · <i>state</i></span></div>
@@ -619,18 +631,7 @@ const PAGES=[
     <div><b>Easing</b><span class="muted">ease-in (accelerate) · ease-out (decelerate) · standard · emphasized</span></div>
   </div>
   <p class="muted" style="margin-top:12px">Watch out: Material’s <code>on-primary</code> is not a synonym of <code>inverse</code>. It names the colour of content placed <i>on</i> primary.</p>`},
- {h:"The semantic formula",b:()=>`
-  <p>It is built <b>from general to specific</b>. Every piece except the category is optional, but the order never changes.</p>
-  <div class="anat">
-    ${[["color","category"],["action","concept"],["primary","variant"],["bg","property"],["hover","state"]].map(([w,l],k)=>`${k?'<span class="d">.</span>':""}<span><b>${w}</b><small>${l}</small></span>`).join("")}
-  </div>
-  <div class="ln"><span>Category</span><span class="fill"></span><span>color, space, radius</span></div>
-  <div class="ln"><span>Concept</span><span class="fill"></span><span>text, bg, border, action</span></div>
-  <div class="ln"><span>Variant</span><span class="fill"></span><span>primary, secondary</span></div>
-  <div class="ln"><span>Property</span><span class="fill"></span><span>bg, text, border</span></div>
-  <div class="ln"><span>State</span><span class="fill"></span><span>hover, disabled · always last</span></div>
-  <p class="muted" style="margin-top:12px">Short tokens are fine too: <code>color.text.primary</code> has a category, concept and variant.</p>`},
- {h:"How real systems do it",b:()=>`
+ {ch:2,h:"How real systems do it",key:"Same layers everywhere. Only the tier names and separators change.",b:()=>`
   <p>Every big system uses the same layered idea. They just <b>call the tiers differently</b> and pick different separators.</p>
   <div class="sys">
     <div><span class="lbl"><b>GitLab Pajamas</b><span>constant → semantic → contextual</span></span><span class="ex"><code>color.red.500</code><code>status.brand.background.color</code><code>control.background.color.selected.hover</code></span></div>
@@ -640,7 +641,7 @@ const PAGES=[
     <div><span class="lbl"><b>Nordhealth</b><span>prefix-category-name</span></span><span class="ex"><code>n-space-xl</code><code>n-color-text-weak</code><code>n-color-border-strong</code></span></div>
   </div>
   <p class="muted">Shared traits: broad to specific, state at the end, a namespace prefix when tokens ship to other teams. Pick one convention and stay consistent.</p>`},
- {h:"Another school: front-load the tier",b:()=>`
+ {ch:2,h:"Another school: front-load the tier",key:"Start each name with where it lives. Leave prefixes to the engineering pipeline.",b:()=>`
   <p>Samantha Gordashko asked the community what they call each tier and found <b>about 8 different names per tier</b>. Her proposal: write names for the people who search for them.</p>
   <div class="lbl" style="margin-top:12px">What you see in a narrow Figma panel</div>
   <div class="trunc">
@@ -658,7 +659,7 @@ const PAGES=[
     <li>Engineers rename tokens anyway when they transform them (e.g. with Style Dictionary): casing, flattening, prefixes.</li>
   </ul>
   <p class="muted">This game uses <code>category.concept…</code> for semantics; her approach is a valid alternative. Either way: map your tiers first, then name.</p>`},
- {h:"Common mistakes",b:()=>`
+ {ch:3,h:"Common mistakes",key:"Before naming, ask: does this describe a value or a use?",b:()=>`
   <p>Almost every mistake mixes the two layers. Before naming, ask yourself: <b>does this describe a value or a use?</b></p>
   <div class="pairs">
     <div><span>✗</span><s>color.text.blue</s><span>✓</span><b>color.text.primary</b><span></span><span class="muted">A semantic never names the hue.</span></div>
@@ -670,20 +671,36 @@ const PAGES=[
     <div><span>✗</span><s>button.primary.bg → color.blue.500</s><span>✓</span><b>button.primary.bg → color.action.primary.bg</b><span></span><span class="muted">Components alias semantics, not primitives.</span></div>
   </div>
   <p>That’s it. Time to play.</p>`},
+
 ];
 function theory(){
   const pg=PAGES[page],last=page===PAGES.length-1;
-  show(`${header(`Theory ${page+1}/${PAGES.length}`)}<hr class="hr solid">
-  <div class="h">${pg.h}</div>${pg.b()}
+  const inCh=PAGES.filter(x=>x.ch===pg.ch),pos=inCh.indexOf(pg)+1;
+  show(`${header(`Theory · page ${page+1} of ${PAGES.length}`)}<hr class="hr solid">
+  <div class="eyebrow">Chapter ${pg.ch+1} · ${CHAPTERS[pg.ch]} <span>${pos}/${inCh.length}</span></div>
+  <div class="h">${pg.h}</div>
+  <div class="key"><span class="lbl">Key idea</span>${pg.key}</div>
+  <div class="body">${pg.b()}</div>
   <hr class="hr">
-  <div class="pager"><div class="dots">${PAGES.map((_,k)=>`<i class="${k<=page?"on":""}"></i>`).join("")}</div>
-  <div class="row" style="margin:0">${page?'<button class="btn ghost" id="prev">◀ Back</button>':'<button class="btn ghost" id="home">Menu</button>'}
+  <div class="pager"><div class="dots" aria-label="Progress">${CHAPTERS.map((_,c)=>`<span>${PAGES.map((x,k)=>x.ch===c?`<i class="${k<=page?"on":""}"></i>`:"").join("")}</span>`).join("")}</div>
+  <div class="row" style="margin:0"><button class="btn ghost" id="toc">Contents</button>${page?'<button class="btn ghost" id="prev">◀ Back</button>':""}
   <button class="btn" id="${last?"startBtn":"nextPg"}">${last?"Start game ▶":"Next ▶"}</button></div></div>`);
+  $("toc").onclick=contents;
   if($("prev"))$("prev").onclick=()=>{page--;theory()};
-  if($("home"))$("home").onclick=title;
-  if($("nextPg")){$("nextPg").onclick=()=>{page++;theory()};$("nextPg").focus()}
-  if($("startBtn")){$("startBtn").onclick=start;$("startBtn").focus()}
+  if($("nextPg")){$("nextPg").onclick=()=>{page++;theory()};$("nextPg").focus({preventScroll:true})}
+  if($("startBtn")){$("startBtn").onclick=start;$("startBtn").focus({preventScroll:true})}
   say(last?"Quiz time! You’ve got this.":pick(LINES.theory),last?"wow":"idle");
+}
+function contents(){
+  show(`${header("Theory · contents")}<hr class="hr solid">
+  <div class="h">Contents</div>
+  <p class="muted">${PAGES.length} short pages in ${CHAPTERS.length} chapters. Chapter 1 is enough to start playing.</p>
+  ${CHAPTERS.map((c,ci)=>`<div class="chap"><div class="lbl">Chapter ${ci+1} · ${c}</div><div class="menu">${PAGES.map((x,k)=>x.ch===ci?`<button data-p="${k}"><b>${pad(k+1)}</b><span>${x.h}</span><span class="fill"></span><span>▶</span></button>`:"").join("")}</div></div>`).join("")}
+  <hr class="hr">
+  <div class="row" style="justify-content:center;margin:0"><button class="btn ghost" id="home">◀ Menu</button><button class="btn" id="startBtn">Skip to the game ▶</button></div>`);
+  P().querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{page=+b.dataset.p;theory()});
+  $("home").onclick=title;$("startBtn").onclick=start;
+  const f=P().querySelector("[data-p]");f&&f.focus({preventScroll:true});
 }
 
 /* ---------- Partida ---------- */
@@ -693,11 +710,13 @@ function hudHTML(){
   const r=rankFor(score),hi=RANKS[r+1]?RANKS[r+1][0]:null;
   const trail=Array.from({length:N},(_,k)=>results[k]?(results[k].ok?"■":"×"):k===i?"▣":"□").join(" ");
   return `<div class="hud">
-    <div class="ln"><span>Lives</span><span class="fill"></span><span class="hearts" id="hearts">${Array.from({length:MAXH},(_,k)=>HEART(k>=hearts)).join("")}</span></div>
-    <div class="ln"><span>Score</span><span class="fill"></span><b id="score">${score}</b></div>
-    <div class="ln"><span>Combo</span><span class="fill"></span><b>x${mult()}</b></div>
-    <div class="ln"><span>Rank</span><span class="fill"></span><b>${RANKS[r][1].toUpperCase()}</b>${hi?`<span class="muted">(${score}/${hi})</span>`:""}</div>
-    <div class="meter c" style="margin-top:6px" aria-label="Progress">${trail}</div>
+    <div class="stats">
+      <div><span class="lbl">Lives</span><span class="hearts" id="hearts">${Array.from({length:MAXH},(_,k)=>HEART(k>=hearts)).join("")}</span></div>
+      <div><span class="lbl">Score</span><b id="score">${score}</b></div>
+      <div><span class="lbl">Combo</span><b>x${mult()}</b></div>
+      <div><span class="lbl">Rank</span><b>${RANKS[r][1]}</b>${hi?`<small>${score}/${hi}</small>`:""}</div>
+    </div>
+    <div class="meter c" aria-label="Progress">${trail}</div>
   </div>`;
 }
 function start(){
@@ -710,7 +729,7 @@ function render(){
   answered=false;
   if(i>=N)return end(true);
   const q=deck[i],boss=i===N-1;
-  let h=`${header(`Round ${pad(i+1)}/${N}`)}<hr class="hr">${hudHTML()}<hr class="hr solid">
+  let h=`${header(`Round ${pad(i+1)} of ${N}`)}<hr class="hr">${hudHTML()}<hr class="hr solid">
   <div class="ln"><span class="lbl">${WORLD[q.t]}</span><span class="fill"></span>${boss?'<b class="lbl" style="color:var(--ink)">Final boss · x2</b>':`<span class="lbl">R${pad(i+1)}</span>`}</div>`;
   if(q.t==="classify"){
     h+=`<div class="h">Primitive or semantic?</div><div class="tokrow">${tok(q.name)}${vis(q.name)}</div>
@@ -819,7 +838,7 @@ function end(won){
   <div class="c meta">${ticketNo}-${pad(hits)}-${score} · Thanks for naming well</div>
   <div class="row" style="justify-content:center"><button class="btn" id="again">↻ Play again</button><button class="btn ghost" id="toTheory">Theory</button><button class="btn ghost" id="toSrc">Sources</button></div>`);
   if(won)setTimeout(()=>party(score,starsN),350);else setTimeout(()=>say(pick(LINES.lose),"sad",7000),500);
-  $("again").onclick=start;$("toTheory").onclick=()=>{page=0;theory()};$("toSrc").onclick=sources;$("again").focus({preventScroll:true});
+  $("again").onclick=start;$("toTheory").onclick=contents;$("toSrc").onclick=sources;$("again").focus({preventScroll:true});
 }
 
 /* ---------- Fuentes ---------- */
@@ -875,7 +894,7 @@ $("srcBtn").onclick=()=>{if(!$("modal").hidden)closeGrim();sources()};
 /* ---------- Chuleta ---------- */
 function openGrim(){$("modal").hidden=false;$("gclose").focus();sfx.tick()}
 function closeGrim(){$("modal").hidden=true}
-$("grimBtn").onclick=openGrim;$("gclose").onclick=closeGrim;
+$("grimBtn").onclick=openGrim;$("gsrc").onclick=()=>{closeGrim();sources()};$("gclose").onclick=closeGrim;
 $("modal").onclick=e=>{if(e.target.id==="modal")closeGrim()};
 
 
@@ -902,7 +921,7 @@ function say(msg,mood="idle",ms=4200){
   const B=$("buddy");B.classList.remove("happy","sad","wow");void B.offsetWidth;if(["happy","sad","wow"].includes(mood))B.classList.add(mood);
   const b=$("bubble");b.innerHTML=`<b>PRINTY</b>${msg}`;b.classList.remove("gone","pop");void b.offsetWidth;b.classList.add("pop");
   clearTimeout(bubT);clearTimeout(moodT);
-  if(ms)bubT=setTimeout(()=>b.classList.add("gone"),ms);
+  if(ms)bubT=setTimeout(()=>b.classList.add("gone"),innerWidth<640?Math.min(ms,3200):ms);
   moodT=setTimeout(()=>{face="idle";drawBuddy("idle")},2200);
 }
 setInterval(()=>{if(face!=="idle")return;drawBuddy("blink");setTimeout(()=>{if(face==="idle")drawBuddy("idle")},160)},3200);
@@ -929,6 +948,7 @@ const LINES={
 };
 $("sprite").onclick=()=>say(pick(["Tip: semantic names never contain hues.","Tip: primitives never contain roles.","Tip: the state always goes last.","Tip: spacing steps are multiples of 4.","Tip: component tokens point to semantics.","Tip: name status by meaning: warning, not amber.","Beep boop. *prints happily*"]),"happy");
 drawBuddy("idle");
+$("bubble").onclick=()=>$("bubble").classList.add("gone");
 
 
 function party(score,stars){
@@ -953,7 +973,7 @@ function party(score,stars){
 /* ---------- Teclado ---------- */
 addEventListener("keydown",e=>{
   if(!$("modal").hidden){if(e.key==="Escape")closeGrim();return}
-  if(e.key==="Enter"){const n=$("next")||$("nextPg")||$("startBtn");if(n&&document.activeElement!==n){e.preventDefault();n.click()}return}
+  if(e.key==="Enter"){const ae=document.activeElement;if(ae&&ae.tagName==="BUTTON"&&!ae.disabled)return;const n=$("next")||$("nextPg")||$("startBtn");if(n&&document.activeElement!==n){e.preventDefault();n.click()}return}
   const k=parseInt(e.key,10);
   if(k>=1&&k<=4&&!answered){const o=P().querySelectorAll(".opt")[k-1];o&&!o.disabled&&o.click()}
 });
